@@ -14,7 +14,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-
+@Table(name = "users")
 public class User {
 
     @Id
@@ -31,11 +31,14 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    @Column(nullable = false)
+    private String password;
+
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Task> tasks = new HashSet<>();
 
     public void addTask(Task task) {
-        task.add(task);
+        tasks.add(task);
         task.setOwner(this);
     }
 
