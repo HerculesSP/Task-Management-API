@@ -29,6 +29,10 @@ public class UserAuthenticated implements UserDetails {
         return user.getEmail();
     }
 
+    public String getRole(){
+        return user.getRole().name();
+    }
+
     @Override
     public boolean isAccountNonExpired() {
         return true;

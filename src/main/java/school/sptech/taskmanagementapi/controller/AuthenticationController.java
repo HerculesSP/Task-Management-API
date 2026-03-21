@@ -26,7 +26,7 @@ public class AuthenticationController {
         this.authenticationManager = authenticationManager;
     }
 
-    @PostMapping("/login")
+    @PostMapping()
     public ResponseEntity<AuthResponseDTO> authenticate(
             @Valid @RequestBody AuthRequestDTO request
             ){
@@ -42,7 +42,8 @@ public class AuthenticationController {
         return ResponseEntity.ok(new AuthResponseDTO(
                 token,
                 userDetails.getUsername(),
-                userDetails.getPassword()
+                userDetails.getRole()
+
         ));
     }
 }
