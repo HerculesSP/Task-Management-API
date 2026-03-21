@@ -8,7 +8,6 @@
 |--------|----------------------|--------------|---------------------|
 | `POST` | `/api/auth/register` | Cria usuário | `201`, `400`, `409` |
 | `POST` | `/api/auth/login`    | Gera JWT     | `200`, `401`        |
-| `POST` | `/api/auth/refresh`  | Renova token | `200`, `401`        |
 
 ### 👤 **Usuários** (ADMIN apenas)
 
