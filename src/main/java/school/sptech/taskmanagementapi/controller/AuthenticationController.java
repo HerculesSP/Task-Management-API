@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import school.sptech.taskmanagementapi.dto.request.AuthRequest;
-import school.sptech.taskmanagementapi.dto.response.AuthResponse;
+import school.sptech.taskmanagementapi.dto.request.AuthRequestDTO;
+import school.sptech.taskmanagementapi.dto.response.AuthResponseDTO;
 import school.sptech.taskmanagementapi.security.UserAuthenticated;
 import school.sptech.taskmanagementapi.service.AuthenticationService;
 
@@ -27,8 +27,8 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> authenticate(
-            @Valid @RequestBody AuthRequest request
+    public ResponseEntity<AuthResponseDTO> authenticate(
+            @Valid @RequestBody AuthRequestDTO request
             ){
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -39,7 +39,7 @@ public class AuthenticationController {
         String token = authenticationService.authenticate(authentication);
         UserAuthenticated userDetails = (UserAuthenticated) authentication.getPrincipal();
 
-        return ResponseEntity.ok(new AuthResponse(
+        return ResponseEntity.ok(new AuthResponseDTO(
                 token,
                 userDetails.getUsername(),
                 userDetails.getPassword()

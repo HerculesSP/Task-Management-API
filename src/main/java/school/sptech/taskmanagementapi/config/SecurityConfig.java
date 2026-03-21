@@ -19,7 +19,7 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     public static final String [] ENDPOINTS_WITH_AUTHENTICATION_NOT_REQUIRED = {
-            "/api/auth/**"
+            "/api/auth/**", "/api/users/register"
     };
 
     public static final String [] ENDPOINS_WITH_AUTHENTICATION_REQUIRED = {
