@@ -1,13 +1,13 @@
 package school.sptech.taskmanagementapi.exception;
 
 import jakarta.persistence.EntityExistsException;
-import org.apache.coyote.BadRequestException;
 import org.springframework.http.*;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
@@ -40,6 +40,26 @@ public class HandlerException  extends ResponseEntityExceptionHandler {
 
         return ResponseEntity.status(409).body(problemDetail);
 
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ProblemDetail> handleBadCredentials (BadCredentialsException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "Email ou senha inválidos"
+        );
+        problemDetail.setType(URI.create("about:blank"));
+
+        return ResponseEntity.status(401).body(problemDetail);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ProblemDetail> handleAuthentication (AuthenticationException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "Não autenticado"
+        );
+        problemDetail.setType(URI.create("about:blank"));
+
+        return ResponseEntity.status(401).body(problemDetail);
     }
 
 }
